@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation | Clinic Care+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container animate">
+        <header>
+            <h1>Clinic Care+</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/consultation" class="active">Consultation</a>
+                <a href="/pharmacy">Pharmacy</a>
+                <a href="#" id="logoutBtn" style="color: #EF4444;">Logout</a>
+            </nav>
+        </header>
+
+        <div class="grid" style="grid-template-columns: 1fr 1.5fr;">
+            <!-- Booking Form -->
+            <section class="card">
+                <h2 style="margin-bottom: 1.5rem;">Patient Details</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="pName">Patient Name</label>
+                        <input type="text" id="pName" placeholder="Enter Full Name" required>
+                    </div>
+                    <div class="form-row" style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="pAge">Age</label>
+                            <input type="number" id="pAge" placeholder="Age" required min="0">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="pGender">Gender</label>
+                            <select id="pGender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pProblem">Problem Description</label>
+                        <textarea id="pProblem" rows="4" placeholder="Describe your health concern..." required></textarea>
+                    </div>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem;">Appointment Preference</h3>
+                    <div class="form-row" style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="aDate">Date</label>
+                            <input type="date" id="aDate" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="aTime">Time Slot</label>
+                            <select id="aTime" required>
+                                <option value="">Select Slot</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <div style="display: flex; gap: 2rem;">
+                            <label style="font-weight: 400;"><input type="radio" name="aType" value="Offline" checked style="width: auto; margin-right: 0.5rem;"> Offline</label>
+                            <label style="font-weight: 400;"><input type="radio" name="aType" value="Online" style="width: auto; margin-right: 0.5rem;"> Online</label>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedDoctorId">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Confirm Booking</button>
+                </form>
+            </section>
+
+            <!-- Doctor List -->
+            <section>
+                <h2 style="margin-bottom: 1.5rem;">Select a Specialist</h2>
+                <div id="doctorList" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+                    <!-- Dynamic Loading -->
+                    <p>Loading doctors...</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="confirmationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+            <div class="card animate" style="max-width: 400px; text-align: center;">
+                <div style="color: var(--secondary); font-size: 4rem; margin-bottom: 1rem;">✓</div>
+                <h2 style="margin-bottom: 1rem;">Booking Confirmed!</h2>
+                <p id="confirmationMsg" style="margin-bottom: 2rem;"></p>
+                <button onclick="window.location.reload()" class="btn btn-primary">Make Another Booking</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
